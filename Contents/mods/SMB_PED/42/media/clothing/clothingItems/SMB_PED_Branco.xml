@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_MaleModel>skinned\smb_ped\smb_ped_branco</m_MaleModel>
+	<m_FemaleModel></m_FemaleModel>
+	<m_GUID>349a7c9c-9b36-5098-b763-da64b52b1ed5</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomHue>false</m_AllowRandomHue>
+	<m_AllowRandomTint>true</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<m_BaseTextures>smb_ped\corpo\marcador</m_BaseTextures>
+	<textureChoices>smb_ped\rosto\branco</textureChoices>
+</clothingItem>

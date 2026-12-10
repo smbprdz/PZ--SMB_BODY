@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_MaleModel></m_MaleModel>
+	<m_FemaleModel></m_FemaleModel>
+	<m_GUID>673752cd-6e35-52e3-a982-b9eb8a4d4fb4</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomHue>false</m_AllowRandomHue>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<m_BaseTextures>smb_ped\corpo\vitiligo_mulher_acrofacial_tom3</m_BaseTextures>
+	<m_BaseTextures>smb_ped\corpo\vitiligo_mulher_generalizado_tom3</m_BaseTextures>
+</clothingItem>

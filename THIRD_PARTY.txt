@@ -1,0 +1,24 @@
+SMB BODY: what in this repository is NOT under GPL-3.0
+
+Tomb's Player Body (https://steamcommunity.com/sharedfiles/filedetails/?id=3429790870)
+- Three parts inside Contents/mods/SMB_PED/42/media/java/SMB_PED.jar are calculated from Tomb's body:
+  com/simbaproduz/ped/runtime/PedMaquiagemTabela.class
+    the makeup map, calculated from Tomb's meshes as modified for the BODY;
+    built from source/Development/modulo/src/main/java/com/simbaproduz/ped/runtime/PedMaquiagemTabela.java
+  com/simbaproduz/ped/runtime/PedRoupaProntosDados.class
+    the game's clothes fitted to each BODY body level, which come from Tomb's body;
+    built from source/Development/modulo/dados/prontos.bin
+  com/simbaproduz/ped/runtime/PedRoupaTabelaDados.class
+    the clothing table: for each game clothing mesh (found by a hash of its vertices), how the BODY fits it on each
+    body level, plus a fingerprint of each level; no mesh inside. It is zlib-compressed data in one long string
+    (zlib header x\332, tag SMBPED-ROUPA-TABELA), read only as numbers by PedRoupaTabela, never run. It was measured
+    inside the game, by a tool not in this repository, from the game's clothes and the BODY body levels;
+    built from source/Development/modulo/src/main/java/com/simbaproduz/ped/runtime/PedRoupaTabelaDados.java
+  The jar stays whole here so anyone can rebuild it and compare. These three parts, and their source files above,
+  are not under GPL-3.0.
+- The 58 modified meshes of Tomb's body are not in this repository at all: see WORKSHOP_ONLY.txt.
+
+Project Zomboid (The Indie Stone)
+- The 15 skins in Contents/mods/SMB_PED/42/media/textures/Body/ are the game's skins with the inside of the mouth
+  and the teeth painted in.
+- The clothing meshes inside prontos.bin and PedRoupaProntosDados.class are the game's.

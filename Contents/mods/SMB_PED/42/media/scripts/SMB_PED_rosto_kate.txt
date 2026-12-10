@@ -1,0 +1,73 @@
+module Base
+{
+    item SMB_PED_KateBranco
+    {
+        DisplayCategory = FemaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_KateBranco,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_KateOlhar
+    {
+        DisplayCategory = FemaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_KateOlhar,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_KateExpressao0
+    {
+        DisplayCategory = FemaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_KateExpressao0,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_KateExpressao1
+    {
+        DisplayCategory = FemaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_KateExpressao1,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_KateExpressao2
+    {
+        DisplayCategory = FemaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_KateExpressao2,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_KateExpressao3
+    {
+        DisplayCategory = FemaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_KateExpressao3,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_KateExpressao4
+    {
+        DisplayCategory = FemaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_KateExpressao4,
+        WorldRender = false,
+        hidden = true,
+    }
+
+}

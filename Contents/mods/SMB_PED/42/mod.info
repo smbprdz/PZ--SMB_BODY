@@ -1,0 +1,15 @@
+name=SMB BODY
+id=SMB_PED
+description=Body and face for your character. The body follows the weight and strength the game already counts, the face reacts to what happens with eight emotions, and the mouth moves with voice chat. Zombies get bodies and dead faces too. Built on Tomb's Player Body, which is required, and its Java part loads through ZombieBuddy.
+author=SIMBAproduz
+version=0.2.0
+url=https://simbaproduz.com
+poster=poster.png
+icon=icon.png
+zomboidversion=42
+versionMin=42.22
+require=\TombBody,\ZombieBuddy
+loadModAfter=\TombBody
+javaJarFile=media/java/SMB_PED.jar
+javaPkgName=com.simbaproduz.ped
+ZBVersionMin=2.3.4

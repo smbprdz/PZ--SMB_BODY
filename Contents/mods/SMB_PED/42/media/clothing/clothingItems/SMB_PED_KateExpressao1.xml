@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_MaleModel></m_MaleModel>
+	<m_FemaleModel>skinned\smb_ped\smb_ped_kate_expressao</m_FemaleModel>
+	<m_GUID>61496a10-6811-5873-a22a-6e9578b9488d</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomHue>false</m_AllowRandomHue>
+	<m_AllowRandomTint>false</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<m_BaseTextures>smb_ped\corpo\marcador</m_BaseTextures>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_00</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_01</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_02</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_03</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_04</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_05</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_06</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_07</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_08</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_09</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_10</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_11</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_12</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_13</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_14</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_15</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_16</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_17</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_18</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_19</textureChoices>
+	<textureChoices>smb_ped\rosto_kate\exp_t1_20</textureChoices>
+</clothingItem>

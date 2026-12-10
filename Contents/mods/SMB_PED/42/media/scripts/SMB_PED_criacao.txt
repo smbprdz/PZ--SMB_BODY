@@ -1,0 +1,132 @@
+module Base
+{
+    item SMB_PED_Marcador
+    {
+        DisplayCategory = MaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_Marcador,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_PelosHomem
+    {
+        DisplayCategory = MaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_PelosHomem,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_PelosMulher
+    {
+        DisplayCategory = MaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_PelosMulher,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_VitiligoHomem1
+    {
+        DisplayCategory = MaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_VitiligoHomem1,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_VitiligoHomem2
+    {
+        DisplayCategory = MaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_VitiligoHomem2,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_VitiligoHomem3
+    {
+        DisplayCategory = MaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_VitiligoHomem3,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_VitiligoHomem4
+    {
+        DisplayCategory = MaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_VitiligoHomem4,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_VitiligoHomem5
+    {
+        DisplayCategory = MaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_VitiligoHomem5,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_VitiligoMulher1
+    {
+        DisplayCategory = MaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_VitiligoMulher1,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_VitiligoMulher2
+    {
+        DisplayCategory = MaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_VitiligoMulher2,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_VitiligoMulher3
+    {
+        DisplayCategory = MaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_VitiligoMulher3,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_VitiligoMulher4
+    {
+        DisplayCategory = MaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_VitiligoMulher4,
+        WorldRender = false,
+        hidden = true,
+    }
+
+    item SMB_PED_VitiligoMulher5
+    {
+        DisplayCategory = MaleBody,
+        ItemType = base:clothing,
+        BodyLocation = smb_ped:visual,
+        ClothingItem = SMB_PED_VitiligoMulher5,
+        WorldRender = false,
+        hidden = true,
+    }
+}

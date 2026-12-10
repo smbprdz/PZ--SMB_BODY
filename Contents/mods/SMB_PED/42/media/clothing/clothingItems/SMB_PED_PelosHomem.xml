@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+	<m_MaleModel></m_MaleModel>
+	<m_FemaleModel></m_FemaleModel>
+	<m_GUID>e16f5569-062f-5423-b0cf-5171171075a4</m_GUID>
+	<m_Static>false</m_Static>
+	<m_AllowRandomHue>false</m_AllowRandomHue>
+	<m_AllowRandomTint>true</m_AllowRandomTint>
+	<m_AttachBone></m_AttachBone>
+	<m_BaseTextures>smb_ped\corpo\pelos_homem_pouco</m_BaseTextures>
+	<m_BaseTextures>smb_ped\corpo\pelos_homem_medio</m_BaseTextures>
+	<m_BaseTextures>smb_ped\corpo\pelos_homem_muito</m_BaseTextures>
+</clothingItem>
