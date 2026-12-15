@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.2.0-ff1b8d">
-  <img alt="Game" src="https://img.shields.io/badge/Project%20Zomboid-42.22.2-3a3a3a">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.2.1-ff1b8d">
+  <img alt="Game" src="https://img.shields.io/badge/Project%20Zomboid-42.22.2%20%7C%2042.23-3a3a3a">
   <img alt="Requires" src="https://img.shields.io/badge/requires-ZombieBuddy%202.3.4%2B-6a5acd">
   <img alt="Requires" src="https://img.shields.io/badge/requires-Tomb%27s%20Player%20Body-6a5acd">
   <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0%20(code)-2fb4ff">
@@ -129,7 +129,7 @@ failing silently. The dedicated server runs the same check and writes the result
   voice.
 - Voice chat with real voices was checked outside the game, not with two people talking.
 - Needs Build 42.22 or newer (`versionMin=42.22`). Texts are in English and Brazilian Portuguese. No Sandbox options.
-- Tested on Project Zomboid **42.22.2** with ZombieBuddy **2.3.4**, in single player, on a dedicated server with two
+- Tested on Project Zomboid **42.22.2** and **42.23** with ZombieBuddy **2.3.4**, in single player, on a dedicated server with two
   players, with the Host button and with the Viewpoint first-person camera.
 
 ## Verify it yourself
@@ -138,7 +138,7 @@ The jar in `Contents/` can be rebuilt from `source/` and comes out **byte-for-by
 
 | File | SHA-256 | Built by |
 |---|---|---|
-| `Contents/mods/SMB_PED/42/media/java/SMB_PED.jar` | `5FD8DBA34FEA5F41A318A349966B2505D8E4AD9960150744E0FCC0C7965CAD96` | `source/Tools/build_zombiebuddy.py` |
+| `Contents/mods/SMB_PED/42/media/java/SMB_PED.jar` | `4217F03EABC984C00125BECA9799DB6382FF91619097680371C7627DFF76B4FF` | `source/Tools/build_zombiebuddy.py` |
 
 **What you need**
 

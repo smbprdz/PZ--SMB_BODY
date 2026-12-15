@@ -43,7 +43,9 @@ public final class PedEntrada {
     static final String POSES = "viewpoint.models.LivePoses";
     static final String PLACA = "viewpoint.render.LivePoseGpu";
     static final String DESENHOS = "viewpoint.render.ModelDraws";
-    static final String[] ALVOS_CLIENTE = {JOGADOR, ANIMADO, TIRO, GERENTE, VISUAL, CRIADOR, TEXTURA, CARGA, VOZ, FMOD, CONEXAO};
+    static final String HOSPEDAR = "zombie.network.CoopMaster";
+    static final String[] ALVOS_CLIENTE = {JOGADOR, ANIMADO, TIRO, GERENTE, VISUAL, CRIADOR, TEXTURA, CARGA, VOZ, FMOD, CONEXAO,
+        HOSPEDAR};
     static final String[] ALVOS_SERVIDOR = {JOGADOR, TIRO, GERENTE, VISUAL, CARGA};
     static final String[] ALVOS_VIEWPOINT = {CAPTURA, POSES, PLACA};
     static final String[] CABECA_DO_VIEWPOINT = {"Bip01_Head", "Bip01_HeadNub"};

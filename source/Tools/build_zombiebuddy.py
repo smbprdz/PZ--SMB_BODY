@@ -42,7 +42,7 @@ CONTRATO_CLASSES = {
     "com/simbaproduz/comum/CamadasDaPeleV1.class": "2CB540F1E57DA1BB6B29EADE10FDEAF580264469394BCEFFA257D988C70B4EB5",
     "com/simbaproduz/comum/CamadasDaPeleV1$Passo.class": "36628E23FEAAB1B00BC83095EC119CD052E8978CBD0C93095B49C5E2029A3147",
 }
-PATCHES = 38
+PATCHES = 39
 DATE = "2026-07-28T00:00:00Z"
 FORBIDDEN = [b"java/lang/instrument", b"Instrumentation", b"ClassFileTransformer", b"g_instrumentation",
              b"retransformClasses", b"java/lang/classfile", b"objectweb/asm", b"ClassWriter"]

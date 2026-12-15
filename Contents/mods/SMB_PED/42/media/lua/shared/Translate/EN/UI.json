@@ -49,5 +49,5 @@
     "UI_SMB_PED_JavaOff_Missing": "Its Java part did not load. Install ZombieBuddy, approve the SMB BODY Java when the game asks, and restart the game.",
     "UI_SMB_PED_JavaOff_Stopped": "Its Java part stopped: %1. Restart the game; if it happens again, update SMB BODY.",
     "UI_SMB_PED_JavaOff_Say": "SMB BODY is off: the body and face come back once its Java part loads.",
-    "UI_SMB_PED_HostNotSupported": "ZombieBuddy doesn't support the Host button yet, so the server side of SMB BODY isn't running in this game: players keep the base body, without the SMB height and face. Single player and dedicated servers work normally."
+    "UI_SMB_PED_HostNotSupported": "The server side of SMB BODY isn't running on the Host button server in this session: players keep the base body, without the SMB height and face. If you didn't turn this off on purpose, open a ticket at simbaproduz.com/ticket and send your console.txt file."
 }

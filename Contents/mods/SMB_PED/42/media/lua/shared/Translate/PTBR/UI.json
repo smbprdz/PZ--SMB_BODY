@@ -49,5 +49,5 @@
     "UI_SMB_PED_JavaOff_Missing": "A parte Java dele não carregou. Instale o ZombieBuddy, aprove o Java do SMB BODY quando o jogo pedir e reinicie o jogo.",
     "UI_SMB_PED_JavaOff_Stopped": "A parte Java dele parou: %1. Reinicie o jogo; se acontecer de novo, atualize o SMB BODY.",
     "UI_SMB_PED_JavaOff_Say": "O SMB BODY está desligado: o corpo e o rosto voltam quando a parte Java dele carregar.",
-    "UI_SMB_PED_HostNotSupported": "O ZombieBuddy ainda não funciona no botão Hospedar, então a parte de servidor do SMB BODY não está rodando neste jogo: os jogadores ficam com o corpo base, sem a altura e o rosto do SMB. O jogo solo e os servidores dedicados funcionam normalmente."
+    "UI_SMB_PED_HostNotSupported": "A parte de servidor do SMB BODY não está rodando no servidor do botão Hospedar nesta sessão: os jogadores ficam com o corpo base, sem a altura e o rosto do SMB. Se você não desligou isso de propósito, abra um ticket em simbaproduz.com/ticket e mande o arquivo console.txt."
 }
