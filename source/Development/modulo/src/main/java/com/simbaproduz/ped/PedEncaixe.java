@@ -119,6 +119,7 @@ public final class PedEncaixe {
     private static volatile boolean pronto;
     private static volatile boolean cliente = true;
     private static volatile boolean viewpoint;
+    private static volatile boolean viewpointPendente;
     private static volatile String[] ossosDaCabeca;
     private static volatile Field jogadorDoModelo;
     private static volatile Field personagemDoAlvo;
@@ -174,6 +175,24 @@ public final class PedEncaixe {
     static void viewpoint(String[] cabeca) {
         ossosDaCabeca = cabeca;
         viewpoint = cabeca != null;
+    }
+
+    static void viewpointPendente(boolean valor) {
+        viewpointPendente = valor;
+    }
+
+    static boolean viewpointLigado() {
+        return viewpoint;
+    }
+
+    private static boolean viewpointAgora(Object daCamera) {
+        if (viewpoint) {
+            return true;
+        }
+        if (!viewpointPendente || daCamera == null) {
+            return false;
+        }
+        return PedEntrada.viewpointTarde(daCamera.getClass().getClassLoader());
     }
 
     static void registrarCamada() {
@@ -810,15 +829,16 @@ public final class PedEncaixe {
     }
 
     public static void cabeca(Object desenhos, int primeiro, int limite, Object dados, Object jogador) {
-        if (!pronto || !viewpoint || !(dados instanceof SkinningData esqueleto) || !(jogador instanceof AnimationPlayer animador)) {
+        if (!pronto || !viewpointAgora(desenhos) || !(dados instanceof SkinningData esqueleto)
+                || !(jogador instanceof AnimationPlayer animador)) {
             return;
         }
         contar(CABECA);
         PedCabecaPrimeiraPessoa.esconderExtras(desenhos, primeiro, limite, esqueleto, animador, ossosDaCabeca);
     }
 
-    public static void placaEntra(Object jogador, int ossos) {
-        if (!pronto || !viewpoint) {
+    public static void placaEntra(Object vaga, Object jogador, int ossos) {
+        if (!pronto || !viewpointAgora(vaga)) {
             return;
         }
         Marca m = PLACA_DA_THREAD.get();

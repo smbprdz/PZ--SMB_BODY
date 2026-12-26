@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.2.1-ff1b8d">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.2.2-ff1b8d">
   <img alt="Game" src="https://img.shields.io/badge/Project%20Zomboid-42.22.2%20%7C%2042.23-3a3a3a">
   <img alt="Requires" src="https://img.shields.io/badge/requires-ZombieBuddy%202.3.4%2B-6a5acd">
   <img alt="Requires" src="https://img.shields.io/badge/requires-Tomb%27s%20Player%20Body-6a5acd">
@@ -43,7 +43,7 @@ public name.
 2. Subscribe to **[Tomb's Player Body](https://steamcommunity.com/sharedfiles/filedetails/?id=3429790870)**. SMB BODY
    is built on it and requires it.
 3. Subscribe to **[SMB BODY](https://steamcommunity.com/sharedfiles/filedetails/?id=3840794977)** and enable it
-   together with Tomb's Player Body.
+   together with Tomb's Player Body, in **MODS on the main menu**.
 4. Start the game. Before it loads `SMB_PED.jar` for the first time, and again after every update, ZombieBuddy opens a
    window with the file's SHA-256. It should match the hash in [Verify it yourself](#verify-it-yourself). Click
    **Yes** to allow it. If you enabled the mod while the game was open, restart the game.
@@ -90,7 +90,7 @@ SMB BODY uses only what ZombieBuddy offers to every Java mod:
 
   `BallisticsTarget` keeps bullet hit areas in line with each character's height. The three Viewpoint classes belong
   to another mod: they are patched only if you have it, so its first-person camera also hides the BODY's extra face
-  bones.
+  bones. The order of the two mods in your list doesn't matter.
 - **`@LuaMethod`**: 38 functions named `smbPed...` that the mod's Lua files call, published through ZombieBuddy's own
   `Exposer.addClassWithGlobalLuaMethod`.
 
@@ -122,9 +122,9 @@ failing silently. The dedicated server runs the same check and writes the result
 
 ## Known limits
 
-- **Host button:** ZombieBuddy 2.3.4 does not load Java mods in the server that the **Host** button starts. SMB BODY
-  then shows a short notice, and players keep the base body, without the SMB height and face. Single player and
-  dedicated servers with ZombieBuddy work normally.
+- **Turn it on in MODS on the main menu, then restart the game.** If SMB BODY is on only in your save, its Java part
+  arrives too late: the mod stays off and the game says so. Leaving to the menu and loading again is not enough.
+- With the **Host** button, only the SMB Java mods you already approved run on that server.
 - The mouth of a player you muted in voice chat stays still on your screen, because the game does not play their
   voice.
 - Voice chat with real voices was checked outside the game, not with two people talking.
@@ -138,7 +138,7 @@ The jar in `Contents/` can be rebuilt from `source/` and comes out **byte-for-by
 
 | File | SHA-256 | Built by |
 |---|---|---|
-| `Contents/mods/SMB_PED/42/media/java/SMB_PED.jar` | `4217F03EABC984C00125BECA9799DB6382FF91619097680371C7627DFF76B4FF` | `source/Tools/build_zombiebuddy.py` |
+| `Contents/mods/SMB_PED/42/media/java/SMB_PED.jar` | `C3C99366B950664C6148D499BD0D9624C79F29B7CEF63D65E475D104F82FA81A` | `source/Tools/build_zombiebuddy.py` |
 
 **What you need**
 

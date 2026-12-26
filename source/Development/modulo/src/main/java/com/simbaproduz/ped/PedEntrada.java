@@ -58,6 +58,9 @@ public final class PedEntrada {
     private static volatile String motivo = "nao_iniciada";
     private static volatile String carga = "";
     private static volatile String viewpoint = "sem_viewpoint";
+    private static final Object TRAVA_DO_VIEWPOINT = new Object();
+    private static boolean viewpointPendente;
+    private static int decisoesTardias;
 
     private PedEntrada() {
     }
@@ -92,7 +95,9 @@ public final class PedEntrada {
         PedRoupaGancho.diario(PedRoupaGancho::console);
         PedRoupaAquecer.ligar(true);
         if (cliente) {
-            prepararViewpoint();
+            synchronized (TRAVA_DO_VIEWPOINT) {
+                prepararViewpoint(ClassLoader.getSystemClassLoader(), false);
+            }
             PedEncaixe.registrarCamada();
         }
         Exposer.addClassWithGlobalLuaMethod(PedLua.class);
@@ -215,26 +220,30 @@ public final class PedEntrada {
         return campos;
     }
 
-    private static void prepararViewpoint() {
-        ClassLoader carregador = ClassLoader.getSystemClassLoader();
+    static void prepararViewpoint(ClassLoader carregador, boolean tarde) {
         Class<?> captura;
         try {
             captura = Class.forName(CAPTURA, false, carregador);
         } catch (ClassNotFoundException | LinkageError erro) {
-            viewpoint = "sem_viewpoint";
-            PedCabecaPrimeiraPessoa.situacao(viewpoint);
-            PedRostoNaPlaca.situacao(viewpoint);
+            marcarViewpoint("sem_viewpoint");
+            if (!tarde) {
+                viewpointPendente = true;
+                PedEncaixe.viewpointPendente(true);
+            }
             return;
         }
-        preCarregar(ALVOS_VIEWPOINT);
+        if (!tarde) {
+            preCarregar(ALVOS_VIEWPOINT);
+        }
         StringBuilder falta = new StringBuilder();
-        Class<?> esqueleto = classe(falta, "zombie.core.skinnedmodel.model.SkinningData");
-        Class<?> jogador = classe(falta, JOGADOR);
-        Class<?> desenhos = classe(falta, DESENHOS);
-        estatico(falta, CAPTURA, "collapse", MethodType.methodType(void.class, desenhos, int.class, int.class, esqueleto, jogador));
-        estatico(falta, POSES, "record", MethodType.methodType(void.class, classe(falta, POSES + "$Slot"), jogador, int.class,
-                long.class));
-        estatico(falta, PLACA, "record", MethodType.methodType(void.class, int.class, float[].class, int.class));
+        Class<?> esqueleto = classe(falta, "zombie.core.skinnedmodel.model.SkinningData", carregador);
+        Class<?> jogador = classe(falta, JOGADOR, carregador);
+        Class<?> desenhos = classe(falta, DESENHOS, carregador);
+        estatico(falta, CAPTURA, "collapse", MethodType.methodType(void.class, desenhos, int.class, int.class, esqueleto, jogador),
+                carregador);
+        estatico(falta, POSES, "record", MethodType.methodType(void.class, classe(falta, POSES + "$Slot", carregador), jogador,
+                int.class, long.class), carregador);
+        estatico(falta, PLACA, "record", MethodType.methodType(void.class, int.class, float[].class, int.class), carregador);
         try {
             MethodHandles.publicLookup().findVirtual(desenhos, "collapse",
                     MethodType.methodType(void.class, int.class, float.class, float.class, float.class));
@@ -256,22 +265,58 @@ public final class PedEntrada {
             falta.append("cabeca_diferente ");
         }
         if (falta.length() > 0) {
-            viewpoint = "versao_diferente:" + falta.toString().trim().replace(' ', ',');
-            PedCabecaPrimeiraPessoa.situacao(viewpoint);
-            PedRostoNaPlaca.situacao(viewpoint);
+            marcarViewpoint("versao_diferente:" + falta.toString().trim().replace(' ', ','));
             avisar("the installed Viewpoint does not have the expected methods (" + falta.toString().trim()
                     + "); first person keeps the Viewpoint default face");
             return;
         }
         PedEncaixe.viewpoint(cabeca);
-        viewpoint = "aplicado";
-        PedCabecaPrimeiraPessoa.situacao(viewpoint);
-        PedRostoNaPlaca.situacao(viewpoint);
+        marcarViewpoint("aplicado");
+    }
+
+    private static void marcarViewpoint(String estado) {
+        viewpoint = estado;
+        PedCabecaPrimeiraPessoa.situacao(estado);
+        PedRostoNaPlaca.situacao(estado);
+    }
+
+    static boolean viewpointTarde(ClassLoader daCamera) {
+        synchronized (TRAVA_DO_VIEWPOINT) {
+            if (viewpointPendente) {
+                viewpointPendente = false;
+                decisoesTardias++;
+                try {
+                    prepararViewpoint(daCamera == null ? ClassLoader.getSystemClassLoader() : daCamera, true);
+                } catch (VirtualMachineError erro) {
+                    throw erro;
+                } catch (Throwable erro) {
+                    marcarViewpoint("versao_diferente:falha_" + erro.getClass().getSimpleName());
+                } finally {
+                    PedEncaixe.viewpointPendente(false);
+                }
+                avisar("Viewpoint loaded after the BODY Java; decided on its first call: Viewpoint " + viewpoint);
+            }
+            return PedEncaixe.viewpointLigado();
+        }
+    }
+
+    static int viewpointTardes() {
+        synchronized (TRAVA_DO_VIEWPOINT) {
+            return decisoesTardias;
+        }
+    }
+
+    static String viewpoint() {
+        return viewpoint;
     }
 
     static Class<?> classe(StringBuilder falta, String nome) {
+        return classe(falta, nome, ClassLoader.getSystemClassLoader());
+    }
+
+    static Class<?> classe(StringBuilder falta, String nome, ClassLoader carregador) {
         try {
-            return Class.forName(nome, false, ClassLoader.getSystemClassLoader());
+            return Class.forName(nome, false, carregador);
         } catch (ClassNotFoundException | LinkageError erro) {
             falta.append("classe_").append(curto(nome)).append(' ');
             return Void.class;
@@ -293,8 +338,12 @@ public final class PedEntrada {
     }
 
     static void estatico(StringBuilder falta, String classe, String nome, MethodType tipo) {
+        estatico(falta, classe, nome, tipo, ClassLoader.getSystemClassLoader());
+    }
+
+    static void estatico(StringBuilder falta, String classe, String nome, MethodType tipo, ClassLoader carregador) {
         try {
-            Class<?> c = Class.forName(classe, false, ClassLoader.getSystemClassLoader());
+            Class<?> c = Class.forName(classe, false, carregador);
             MethodHandles.privateLookupIn(c, MethodHandles.lookup()).findStatic(c, nome, tipo);
         } catch (ReflectiveOperationException | RuntimeException | LinkageError erro) {
             falta.append("metodo_").append(curto(classe)).append('.').append(nome).append(":ausente ");

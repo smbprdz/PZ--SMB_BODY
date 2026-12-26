@@ -8,7 +8,7 @@ public final class PedPatchPoses {
     @Patch.OnEnter
     public static void entrar(@Patch.Argument(0) Object vaga, @Patch.Argument(1) AnimationPlayer jogador, @Patch.Argument(2) int ossos,
             @Patch.Argument(3) long tempo) {
-        PedEncaixe.placaEntra(jogador, ossos);
+        PedEncaixe.placaEntra(vaga, jogador, ossos);
     }
 
     @Patch.OnExit(onThrowable = Throwable.class)
